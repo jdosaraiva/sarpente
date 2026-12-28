@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<app version="1">
+  <name>S@rpente</name>
+  <coder>Saraiva</coder>
+  <version>1.0</version>
+  <release_date>20261227</release_date>
+  <short_description>Jogo da cobrinha de 1 a 4 jogadores</short_description>
+  <long_description>Guie a cobra, coma para crescer e não bata nas paredes nem em si mesma.
+
+De 1 a 4 jogadores, um por vez, com ranking no final. Cada um usa o seu Wiimote, ou todos passam o mesmo de mão em mão.
+
+Wiimote deitado:
+Direcional: guiar a cobra e navegar nos menus
+2: confirmar
+1: voltar
++: pausar
+HOME: sair</long_description>
+  <ahb_access/>
+</app>

@@ -1,0 +1,9 @@
+# Gerados pelo compilar.sh
+build/
+obj/
+*.elf
+*.dol
+*.map
+
+# Diário do jogo
+log*.txt
