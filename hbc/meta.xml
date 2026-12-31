@@ -2,8 +2,8 @@
 <app version="1">
   <name>S@rpente</name>
   <coder>Saraiva</coder>
-  <version>1.0</version>
-  <release_date>20261227</release_date>
+  <version>1.0.1</version>
+  <release_date>20261231</release_date>
   <short_description>Jogo da cobrinha de 1 a 4 jogadores</short_description>
   <long_description>Guie a cobra, coma para crescer e não bata nas paredes nem em si mesma.
 

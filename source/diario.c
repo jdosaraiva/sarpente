@@ -21,7 +21,10 @@ void diario_tela(void)
     VIDEO_Init();
     modo = VIDEO_GetPreferredMode(NULL);
     xfb = MEM_K0_TO_K1(SYS_AllocateFramebuffer(modo));
-    console_init(xfb, 20, 20, modo->fbWidth, modo->xfbHeight,
+    VIDEO_ClearFrameBuffer(modo, xfb, COLOR_BLACK);
+    /* A área encolhe junto com a margem de 20: com o tamanho da tela inteira,
+       o texto passava do fim da imagem e estragava 25 KB da memória do jogo. */
+    console_init(xfb, 20, 20, modo->fbWidth - 40, modo->xfbHeight - 40,
                  modo->fbWidth * VI_DISPLAY_PIX_SZ);
     VIDEO_Configure(modo);
     VIDEO_SetNextFramebuffer(xfb);

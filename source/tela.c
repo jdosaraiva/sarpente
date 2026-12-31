@@ -23,6 +23,17 @@ static u32 rgba(uint32_t cor)
     return (cor << 8) | 0xFF;
 }
 
+/* A GRRLIB zera a fila de comandos do chip gráfico e não tira esses zeros do
+ * cache. No Wii eles podem ir para a memória depois, por cima de comandos ainda
+ * não lidos, e o chip para. O Makefile desvia a GX_Init para cá. */
+GXFifoObj *__real_GX_Init(void *fila, u32 tamanho);
+GXFifoObj *__wrap_GX_Init(void *fila, u32 tamanho);
+GXFifoObj *__wrap_GX_Init(void *fila, u32 tamanho)
+{
+    DCFlushRange(fila, tamanho);
+    return __real_GX_Init(fila, tamanho);
+}
+
 static int criar_atlas(void)
 {
     atlas = GRRLIB_CreateEmptyTexture(ATLAS_L, ATLAS_A);
@@ -52,7 +63,8 @@ static int criar_atlas(void)
 int tela_iniciar(void)
 {
     diario("tela: GRRLIB_Init");
-    if (GRRLIB_Init() != 0) {
+    int erro = GRRLIB_Init();
+    if (erro != 0 && erro != -2) {   /* -2 = sem cartão: a tela já está pronta */
         diario("tela: GRRLIB_Init falhou");
         return -1;
     }

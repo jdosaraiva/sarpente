@@ -17,7 +17,7 @@ DATA		:=
 INCLUDES	:=	source
 
 CFLAGS		=	-g -O2 -Wall -Wextra -std=gnu11 $(MACHDEP) $(INCLUDE) -I$(PORTLIBS_PATH)/ppc/include/freetype2
-LDFLAGS		=	-g $(MACHDEP) -Wl,-Map,$(notdir $@).map
+LDFLAGS		=	-g $(MACHDEP) -Wl,--wrap=GX_Init -Wl,-Map,$(notdir $@).map
 
 # GRRLIB v4.6.1, compilada à parte em /docker/jogo-wii/grrlib/instalado na VPS
 # e montada em /grrlib pelo compilar.sh. Ela depende de libpng, libjpeg e
